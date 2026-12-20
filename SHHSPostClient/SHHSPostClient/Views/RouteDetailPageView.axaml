@@ -1,0 +1,44 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:controls="using:SHHSPostClient.Views.Controls"
+             xmlns:icons="using:Material3.Avalonia.Icons"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             NavigationPage.HasNavigationBar="False"
+             x:Class="SHHSPostClient.Views.RouteDetailPageView">
+    <Grid>
+        <DockPanel LastChildFill="True">
+            <m3c:TopAppBar Name="TopAppBar"
+                           DockPanel.Dock="Top"
+                           Title="邮路详情" Variant="Small">
+                <m3c:TopAppBar.NavigationIcon>
+                    <m3c:IconButton Name="NavigationIconButton" Click="NavigationIconButton_Click">
+                        <PathIcon Name="NavigationIconButtonIcon" Data="{x:Static icons:MaterialSymbols.ArrowLeftAlt}" />
+                    </m3c:IconButton>
+                </m3c:TopAppBar.NavigationIcon>
+                <m3c:TopAppBar.Actions>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <m3c:IconButton Name="FavoriteButton" Click="FavoriteButton_Click">
+                            <PathIcon Name="FavoriteButtonIcon" Data="{x:Static icons:MaterialSymbols.Star}" />
+                        </m3c:IconButton>
+                        <m3c:IconButton Name="ShareButton" Click="ShareButton_Click">
+                            <PathIcon Data="{x:Static icons:MaterialSymbols.Share}" />
+                        </m3c:IconButton>
+                    </StackPanel>
+                </m3c:TopAppBar.Actions>
+            </m3c:TopAppBar>
+            <ScrollViewer>
+                <StackPanel Margin="16,16">
+                    <!--<m3c:Card Variant="Filled">-->
+                    <UniformGrid Name="UniformGrid1" Columns="1" ColumnSpacing="8" RowSpacing="8">
+                        <controls:RouteStepsControl Name="RouteSteps">
+                        </controls:RouteStepsControl>
+                    </UniformGrid>
+                    <!--</m3c:Card>-->
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</ContentPage>

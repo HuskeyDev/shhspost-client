@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SHHSPostClient.ViewModels"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             xmlns:icons="using:Material3.Avalonia.Icons"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHHSPostClient.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             TopLevel.AutoSafeAreaPadding="False">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    <Grid>
+        <PageNavigationHost>
+            <PageNavigationHost.Page>
+                <NavigationPage Name="AppNavigation">
+                    <ContentPage NavigationPage.HasNavigationBar="False">
+                        <Grid>
+                            <DockPanel LastChildFill="True">
+                                <m3c:TopAppBar Name="TopAppBar" DockPanel.Dock="Top"
+                                               Title="SHHSPost Client" Variant="Small">
+                                    <m3c:TopAppBar.NavigationIcon>
+                                        <m3c:IconButton Name="NavigationIconButton">
+                                            <PathIcon Data="{x:Static icons:MaterialSymbols.Menu}" />
+                                        </m3c:IconButton>
+                                    </m3c:TopAppBar.NavigationIcon>
+                                    <m3c:TopAppBar.Actions>
+                                        <ContentControl Name="TopAppBarActions" />
+                                    </m3c:TopAppBar.Actions>
+                                </m3c:TopAppBar>
+                                <!--底部导航栏-->
+                                <m3c:NavigationBar Name="BottomNavigationBar" DockPanel.Dock="Bottom">
+                                    <m3c:NavigationBarItem Label="主页">
+                                        <m3c:NavigationBarItem.Icon>
+                                            <PathIcon Data="{x:Static icons:MaterialSymbols.Home}" />
+                                        </m3c:NavigationBarItem.Icon>
+                                    </m3c:NavigationBarItem>
+                                    <m3c:NavigationBarItem Label="查询">
+                                        <m3c:NavigationBarItem.Icon>
+                                            <PathIcon Data="{x:Static icons:MaterialSymbols.Search}" />
+                                        </m3c:NavigationBarItem.Icon>
+                                    </m3c:NavigationBarItem>
+                                    <!--
+                                    <m3c:NavigationBarItem Label="我的">
+                                        <m3c:NavigationBarItem.Icon>
+                                            <PathIcon Data="{x:Static icons:MaterialSymbols.Person}" />
+                                        </m3c:NavigationBarItem.Icon>
+                                    </m3c:NavigationBarItem>
+                                    -->
+                                </m3c:NavigationBar>
+                                <!--内容-->
+                                <ContentControl Name="PageNavigation"/>
+                            </DockPanel>
+                        </Grid>
+                    </ContentPage>
+                </NavigationPage>
+            </PageNavigationHost.Page>
+        </PageNavigationHost>
+        <Grid Name="DialogBox" />
+        <m3c:SnackbarHost Name="SnackbarHost" FontWeight="Medium"/>
+    </Grid>
+</UserControl>

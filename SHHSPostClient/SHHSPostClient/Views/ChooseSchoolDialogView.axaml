@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             xmlns:icons="using:Material3.Avalonia.Icons"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHHSPostClient.Views.ChooseSchoolDialogView"
+             ClipToBounds="False"
+             >
+    <m3c:DialogPane Name="Dialog"
+                    Title="选择学校"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontWeight="Medium">
+                    
+        <!--
+        <m3c:DialogPane.Icon>
+        <PathIcon Data="{x:Static icons:MaterialSymbols.Info}" />
+        </m3c:DialogPane.Icon>
+        -->
+        <StackPanel>
+            <m3c:SearchBar Watermark="搜索学校名称"/>
+
+            <TextBlock Name="DialogMessageText"
+                       TextWrapping="Wrap"
+                       Text="搜索学校功能开发中，敬请期待" />
+        </StackPanel>
+        <m3c:DialogPane.Buttons>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="CancelButton" Classes="text" Content="取消" Click="CancelButton_Click"/>
+                <Button Name="ConfirmButton" Classes="text" Content="确定" Click="ConfirmButton_Click"/>
+            </StackPanel>
+        </m3c:DialogPane.Buttons>
+    </m3c:DialogPane>
+</UserControl>

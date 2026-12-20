@@ -1,0 +1,48 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHHSPostClient.Views.QueryPageView"
+             Loaded="ContentPage_Loaded">
+    <ContentPage.Styles>
+        <Style Selector="FlexPanel > ComboBox">
+            <Setter Property="Flex.Basis" Value="200" />
+            <Setter Property="Flex.Grow" Value="1" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="FontWeight" Value="Medium" />
+        </Style>
+    </ContentPage.Styles>
+    <ScrollViewer>
+        <StackPanel Margin="16,0" Spacing="8">
+            <TextBlock Classes="headline-medium" FontWeight="Medium">查询明信片</TextBlock>
+
+            <!--<m3c:Card Variant="Filled">
+            <StackPanel Margin="16,16" Spacing="8">-->
+            <StackPanel Spacing="8">
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="title-large" FontWeight="Medium">活动届次</TextBlock>
+                    <TextBox Name="CycleTextbox"></TextBox>
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="title-large" FontWeight="Medium">From</TextBlock>
+                    <FlexPanel Wrap="Wrap" ColumnSpacing="8" RowSpacing="8">
+                        <ComboBox Name="FromDistrictComboBox" PlaceholderText="寄件区" SelectionChanged="FromDistrictComboBox_SelectionChanged"/>
+                        <ComboBox Name="FromSchoolComboBox" PlaceholderText="寄件学校" SelectionChanged="FromSchoolComboBox_SelectionChanged"/>
+                    </FlexPanel>
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Classes="title-large" FontWeight="Medium">To</TextBlock>
+                    <FlexPanel Wrap="Wrap" ColumnSpacing="8" RowSpacing="8">
+                        <ComboBox Name="ToDistrictComboBox" PlaceholderText="收件区" SelectionChanged="ToDistrictComboBox_SelectionChanged"/>
+                        <ComboBox Name="ToSchoolComboBox" PlaceholderText="收件学校" SelectionChanged="ToSchoolComboBox_SelectionChanged"/>
+                    </FlexPanel>
+                </StackPanel>
+            </StackPanel>
+            <Button Name="QuerySubmitButton" FontWeight="Medium" Click="QuerySubmitButton_Click">查询</Button>
+            <!--</StackPanel>
+            </m3c:Card>-->
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

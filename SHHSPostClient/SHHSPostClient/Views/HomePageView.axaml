@@ -1,0 +1,16 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHHSPostClient.Views.HomePageView">
+    <Grid>
+        <StackPanel Margin="16,0" Spacing="8">
+            <TextBlock Classes="headline-medium" FontWeight="Medium">ヾ(≧▽≦*)o 欢迎使用</TextBlock>
+            <TextBlock Classes="headline-medium" FontWeight="Medium">上海高中明信片</TextBlock>
+            <TextBlock Classes="headline-large" FontWeight="Light">邮路追踪</TextBlock>
+            <TextBlock Classes="label-small" FontWeight="Light">(第三方客户端) · v0.1.0 预览版</TextBlock>
+
+        </StackPanel>
+    </Grid>
+</ContentPage>

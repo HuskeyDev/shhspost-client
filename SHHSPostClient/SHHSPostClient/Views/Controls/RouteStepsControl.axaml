@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHHSPostClient.Views.Controls.RouteStepsControl">
+    <!--
+    <m3c:Card Variant="Filled">-->
+    <UniformGrid Name="UniformGrid1" Columns="1" Margin="16,16" ColumnSpacing="8" RowSpacing="8">
+        <StackPanel Name="StepCardsContainer" Spacing="16">
+
+        </StackPanel>
+    </UniformGrid>
+    <!--</m3c:Card>-->
+</UserControl>

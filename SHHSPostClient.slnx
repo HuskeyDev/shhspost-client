@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="SHHSPostClient/SHHSPostClient.Android/SHHSPostClient.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="SHHSPostClient/SHHSPostClient.Browser/SHHSPostClient.Browser.csproj" />
+  <Project Path="SHHSPostClient/SHHSPostClient.Desktop/SHHSPostClient.Desktop.csproj" />
+  <Project Path="SHHSPostClient/SHHSPostClient.iOS/SHHSPostClient.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="SHHSPostClient/SHHSPostClient/SHHSPostClient.csproj" />
+</Solution>

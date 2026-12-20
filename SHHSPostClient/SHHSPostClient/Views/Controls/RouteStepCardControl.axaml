@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m3c="using:Material3.Avalonia.Controls"
+             mc:Ignorable="d" d:DesignWidth="400"
+             ClipToBounds="False"
+             x:Class="SHHSPostClient.RouteStepCardControl">
+    <m3c:Card Name="BackgroundCard" Variant="Elevated" >
+        <Grid Margin="8,8" ColumnDefinitions="Auto,8,*,8,Auto">
+            <Grid Grid.Column="0" VerticalAlignment="Center">
+                <m3c:Avatar Name="StepAvatar" VerticalAlignment="Center"></m3c:Avatar>
+                <PathIcon Name="AvatarIcon"></PathIcon>
+            </Grid>
+            <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                <TextBlock Name="StepTitleTxt" Classes="title-medium" FontWeight="Medium">Route Step</TextBlock>
+                <TextBlock Name="StepContentTxt" FontWeight="Medium">xxx中学</TextBlock>
+            </StackPanel>
+            <TextBlock Name="TimeTxt" Grid.Column="4"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       FontWeight="Medium"></TextBlock>
+        </Grid>
+    </m3c:Card>
+</UserControl>
