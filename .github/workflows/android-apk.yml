@@ -11,6 +11,14 @@ on:
         description: 'Android 版本号，必须大于上次发布值，例如 2'
         required: true
         type: string
+      build_arm64:
+        description: '编译 ARM64（arm64-v8a，主流手机和平板）'
+        type: boolean
+        default: true
+      build_x64:
+        description: '编译 x64（x86_64，模拟器和部分设备）'
+        type: boolean
+        default: true
       draft_release:
         description: '同时创建 GitHub Release 草稿，供人工审核后发布'
         type: boolean
@@ -25,16 +33,11 @@ env:
   PROJECT: SHHSPostClient/SHHSPostClient.Android/SHHSPostClient.Android.csproj
 
 jobs:
-  apk:
+  plan:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        include:
-          - rid: android-arm64
-            abi: arm64-v8a
-          - rid: android-x64
-            abi: x86_64
+    outputs:
+      targets: ${{ steps.select.outputs.targets }}
     steps:
       - name: 检查版本号
         shell: bash
@@ -42,6 +45,32 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo '版本格式应为 0.1.1'; exit 1; }
           [[ "$VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && (( VERSION_CODE <= 2100000000 )) || { echo '版本号应为 1 至 2100000000 的整数'; exit 1; }
 
+      - name: 选择编译架构
+        id: select
+        shell: python
+        env:
+          BUILD_ARM64: ${{ inputs.build_arm64 }}
+          BUILD_X64: ${{ inputs.build_x64 }}
+        run: |
+          import json, os
+
+          targets = []
+          if os.environ['BUILD_ARM64'] == 'true':
+              targets.append({'rid': 'android-arm64', 'abi': 'arm64-v8a'})
+          if os.environ['BUILD_X64'] == 'true':
+              targets.append({'rid': 'android-x64', 'abi': 'x86_64'})
+          if not targets:
+              raise SystemExit('请至少勾选一个编译架构：ARM64 或 x64。')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print('targets=' + json.dumps(targets), file=output)
+
+  apk:
+    needs: plan
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.targets) }}
+    steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
@@ -112,7 +141,7 @@ jobs:
 
   release:
     if: inputs.draft_release
-    needs: apk
+    needs: [plan, apk]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -122,11 +151,19 @@ jobs:
           pattern: apk-*
           merge-multiple: true
           path: dist
-      - name: 将两个 APK 附加到同一份 Release 草稿
+      - name: 将所选架构的 APK 附加到 Release 草稿
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          ABIS: ${{ join(fromJSON(needs.plan.outputs.targets).*.abi, ' ') }}
         run: |
+          read -ra abis <<< "$ABIS"
+          files=()
+          for abi in "${abis[@]}"; do
+            file="dist/SHHSPostClient-$VERSION-$abi.apk"
+            [[ -f "$file" ]] || { echo "缺少 $file"; exit 1; }
+            files+=("$file")
+          done
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --draft --title "SHHSPost Client v$VERSION" --notes "Android · versionCode $VERSION_CODE" \
-            "dist/SHHSPostClient-$VERSION-arm64-v8a.apk" "dist/SHHSPostClient-$VERSION-x86_64.apk"
+            "${files[@]}"
